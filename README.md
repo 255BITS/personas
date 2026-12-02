@@ -22,8 +22,10 @@ MLQ Pipelines is a Python library that provides a flexible and intuitive way to 
 You can install MLQ Pipelines using pip:
 
 ```
-pip install mlq-pipelines #TODO
+pip install .
 ```
+
+Install `.[images]` for the text-to-image helpers. Local VLM inference also requires the LLaVA runtime and model weights.
 
 ## Usage
 

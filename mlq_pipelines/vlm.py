@@ -1,4 +1,3 @@
-from scripts.llava_util import run_llava
 import re
 from datetime import datetime
 from pipelines import task, Pipeline, set_output, get_output
@@ -59,6 +58,8 @@ def random_fname():
     return f"images/{random_string}_{timestamp}.png"
 
 def vlm_call(question, img):
+    from scripts.llava_util import run_llava
+
     return run_llava("/ml2/trained/vllm/VILA/VILA-13b", "vicuna_v1", question, img)
 
 #from deepseek_vl.models import VLChatProcessor, MultiModalityCausalLM
