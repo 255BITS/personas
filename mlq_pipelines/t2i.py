@@ -2,6 +2,7 @@ import random
 import requests
 import json
 from PIL import Image, PngImagePlugin
+from pipelines import task
 import io
 import base64
 
