@@ -28,7 +28,7 @@ async def create_persona_json(world: WorldConfig) -> str:
 def validate_persona_json(persona_json: str) -> PersonaConfig:
     # Parse and validate the generated persona JSON using Pydantic
     # Replace this with your actual validation logic
-    return PersonaConfig.parse_raw(persona_json)
+    return PersonaConfig.model_validate_json(persona_json)
 
 # Define the pipeline
 pipeline = Pipeline(
