@@ -31,7 +31,7 @@ async def get_llm_request(world_type: str) -> str:
 async def validate_world_json(world_json: str) -> WorldConfig:
     # Parse and validate the generated world JSON using Pydantic
     try:
-        world_config = WorldConfig.parse_raw(world_json)
+        world_config = WorldConfig.model_validate_json(world_json)
         return world_config
     except ValidationError as e:
         # Handle validation errors

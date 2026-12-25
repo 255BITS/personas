@@ -37,7 +37,7 @@ def save_pydantic(obj: T, filename: str) -> None:
     if os.path.exists(full_path):
         return save_pydantic(obj, filename+'-2')
     with open(full_path, 'w') as file:
-        file.write(obj.json())
+        file.write(obj.model_dump_json())
 
 def load_pydantic_or_none(obj_type: Type[T], filename: str) -> Optional[T]:
     """
@@ -54,7 +54,7 @@ def load_pydantic_or_none(obj_type: Type[T], filename: str) -> Optional[T]:
     print("Looking for", full_path)
     try:
         with open(full_path, 'r') as file:
-            return obj_type.parse_raw(file.read())
+            return obj_type.model_validate_json(file.read())
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -86,7 +86,7 @@ class WorldConfig(pydantic.BaseModel):
     description: str
     geography: str
     climate: str
-    inhabitants: List[Dict[str, str]] = pydantic.Field(..., example=[{"Rebels": "The Rebels are a loose coalition..."}])
+    inhabitants: List[Dict[str, str]] = pydantic.Field(..., json_schema_extra={"example": [{"Rebels": "The Rebels are a loose coalition..."}]})
     stable_diffusion_prompt: str
 
 class PersonaConfig(pydantic.BaseModel):
@@ -94,7 +94,7 @@ class PersonaConfig(pydantic.BaseModel):
     background: str
     short_description: str
     chat_prompt: str = pydantic.Field(..., description="The chat prompt that is sent to an LLM. Usually includes instructions and background information on the character and world.")
-    stable_diffusion_prompt: str = pydantic.Field(..., description="An SDXL prompt that will generate an image for the character. Do not include action, expression, clothing, or location. These will be added later.", example="Sofia from Australia, medium shoulder-length ginger parted in the side with blond streaks, brown eyes, curved nose, thick lips, dimples, perfect teeth, teasing look, freckles")
+    stable_diffusion_prompt: str = pydantic.Field(..., description="An SDXL prompt that will generate an image for the character. Do not include action, expression, clothing, or location. These will be added later.", json_schema_extra={"example": "Sofia from Australia, medium shoulder-length ginger parted in the side with blond streaks, brown eyes, curved nose, thick lips, dimples, perfect teeth, teasing look, freckles"})
 
 class ValidationError(Exception):
     pass
